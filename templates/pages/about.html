@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}About - {{ title }}{% endblock %}
+
+{% block content %}
+<h1>About {{ name }}</h1>
+<div class="about-section">
+    <p>{{ bio }}</p>
+    
+    <h2>My Skills</h2>
+    <div class="skills">
+        {% for skill in skills %}
+        <span class="skill-tag">{{ skill }}</span>
+        {% endfor %}
+    </div>
+    
+    <h2>About This Website</h2>
+    <p>This website is built with:</p>
+    <ul>
+        <li><strong>Backend:</strong> Django (Python web framework)</li>
+        <li><strong>Frontend:</strong> HTML5, CSS3</li>
+        <li><strong>Database:</strong> SQLite (development)</li>
+        <li><strong>Features:</strong> Blog, Projects portfolio, Contact page</li>
+    </ul>
+</div>
+{% endblock %}

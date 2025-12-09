@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - {{ title }}{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1>{{ welcome }}</h1>
+    <p>{{ description }}</p>
+    <div class="cta-buttons">
+        <a href="/blog/" class="btn">📝 Read Blog</a>
+        <a href="/projects/" class="btn">💻 View Projects</a>
+        <a href="/about/" class="btn">👨‍💻 About Me</a>
+    </div>
+</div>
+
+<div class="features">
+    <div class="feature-card">
+        <h3>✨ Blog</h3>
+        <p>Read my latest articles about Django, Python, and web development.</p>
+        <a href="/blog/">View Posts →</a>
+    </div>
+    <div class="feature-card">
+        <h3>🚀 Projects</h3>
+        <p>Check out my portfolio of Django projects and web applications.</p>
+        <a href="/projects/">View Projects →</a>
+    </div>
+    <div class="feature-card">
+        <h3>📱 Responsive</h3>
+        <p>This website works perfectly on all devices - desktop, tablet, and mobile.</p>
+        <a href="/about/">Learn More →</a>
+    </div>
+</div>
+{% endblock %}

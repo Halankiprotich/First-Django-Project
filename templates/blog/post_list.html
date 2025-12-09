@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Blog - {{ title }}{% endblock %}
+
+{% block content %}
+<h1>Blog Posts</h1>
+<p>Read my latest thoughts and tutorials.</p>
+
+{% if posts %}
+    <div class="post-list">
+        {% for post in posts %}
+        <article class="post-card">
+            <h2><a href="{% url 'post_detail' post.id %}">{{ post.title }}</a></h2>
+            <p class="post-meta">Posted on {{ post.created_at|date:"F d, Y" }}</p>
+            {% if post.excerpt %}
+            <p>{{ post.excerpt }}</p>
+            {% endif %}
+            <a href="{% url 'post_detail' post.id %}" class="read-more">Read More →</a>
+        </article>
+        {% endfor %}
+    </div>
+{% else %}
+    <p>No blog posts yet. Check back soon!</p>
+{% endif %}
+{% endblock %}
