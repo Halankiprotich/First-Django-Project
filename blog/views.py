@@ -1,20 +1,16 @@
-from django.shortcuts import render
+# blog/views.py
+from django.shortcuts import render, get_object_or_404
+from django.contrib.auth.decorators import login_required
 from .models import Post
 
+@login_required
 def post_list(request):
-    # Get all published posts
     posts = Post.objects.filter(is_published=True)
-    context = {
-        'posts': posts,
-        'title': 'Blog Posts',
-    }
+    context = {'posts': posts, 'title': 'Blog'}
     return render(request, 'blog/post_list.html', context)
 
+@login_required
 def post_detail(request, post_id):
-    # Get a single post
-    post = Post.objects.get(id=post_id, is_published=True)
-    context = {
-        'post': post,
-        'title': post.title,
-    }
+    post = get_object_or_404(Post, id=post_id, is_published=True)
+    context = {'post': post, 'title': post.title}
     return render(request, 'blog/post_detail.html', context)

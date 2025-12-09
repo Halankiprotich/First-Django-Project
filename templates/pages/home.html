@@ -1,33 +1,84 @@
 {% extends 'base.html' %}
 
-{% block title %}Home - {{ title }}{% endblock %}
+{% block title %}Welcome - Secure Area{% endblock %}
 
 {% block content %}
-<div class="hero">
-    <h1>{{ welcome }}</h1>
-    <p>{{ description }}</p>
-    <div class="cta-buttons">
-        <a href="/blog/" class="btn">📝 Read Blog</a>
-        <a href="/projects/" class="btn">💻 View Projects</a>
-        <a href="/about/" class="btn">👨‍💻 About Me</a>
+<div class="welcome-container">
+    <div class="welcome-header">
+        <h1><i class="fas fa-shield-check"></i> Welcome to the Secure Area</h1>
+        <p class="welcome-subtitle">You have successfully authenticated</p>
     </div>
-</div>
-
-<div class="features">
-    <div class="feature-card">
-        <h3>✨ Blog</h3>
-        <p>Read my latest articles about Django, Python, and web development.</p>
-        <a href="/blog/">View Posts →</a>
+    
+    <div class="security-status">
+        <div class="status-card status-success">
+            <i class="fas fa-check-circle fa-3x"></i>
+            <h3>Authentication Verified</h3>
+            <p>Your identity has been confirmed</p>
+        </div>
+        
+        <div class="status-card status-info">
+            <i class="fas fa-user-shield fa-3x"></i>
+            <h3>Secure Session</h3>
+            <p>Your connection is encrypted and protected</p>
+        </div>
+        
+        <div class="status-card status-primary">
+            <i class="fas fa-door-open fa-3x"></i>
+            <h3>Full Access Granted</h3>
+            <p>You can now access all website features</p>
+        </div>
     </div>
-    <div class="feature-card">
-        <h3>🚀 Projects</h3>
-        <p>Check out my portfolio of Django projects and web applications.</p>
-        <a href="/projects/">View Projects →</a>
+    
+    <div class="quick-access">
+        <h2><i class="fas fa-bolt"></i> Quick Access</h2>
+        <div class="access-grid">
+            <a href="/blog/" class="access-card">
+                <i class="fas fa-blog fa-2x"></i>
+                <h3>Blog</h3>
+                <p>Read latest articles</p>
+            </a>
+            
+            <a href="/projects/" class="access-card">
+                <i class="fas fa-project-diagram fa-2x"></i>
+                <h3>Projects</h3>
+                <p>View portfolio</p>
+            </a>
+            
+            <a href="{% url 'profile' %}" class="access-card">
+                <i class="fas fa-user-circle fa-2x"></i>
+                <h3>Profile</h3>
+                <p>Manage account</p>
+            </a>
+            
+            <a href="/contact/" class="access-card">
+                <i class="fas fa-envelope fa-2x"></i>
+                <h3>Contact</h3>
+                <p>Get in touch</p>
+            </a>
+        </div>
     </div>
-    <div class="feature-card">
-        <h3>📱 Responsive</h3>
-        <p>This website works perfectly on all devices - desktop, tablet, and mobile.</p>
-        <a href="/about/">Learn More →</a>
+    
+    <div class="session-info">
+        <h3><i class="fas fa-info-circle"></i> Session Information</h3>
+        <div class="info-grid">
+            <div class="info-item">
+                <strong>Username:</strong> {{ user.username }}
+            </div>
+            <div class="info-item">
+                <strong>Login Time:</strong> {{ user.last_login|date:"F d, Y H:i" }}
+            </div>
+            <div class="info-item">
+                <strong>Account Created:</strong> {{ user.date_joined|date:"F d, Y" }}
+            </div>
+            <div class="info-item">
+                <strong>Status:</strong> 
+                {% if user.is_staff %}
+                <span class="badge badge-staff">Staff</span>
+                {% else %}
+                <span class="badge badge-user">User</span>
+                {% endif %}
+            </div>
+        </div>
     </div>
 </div>
 {% endblock %}

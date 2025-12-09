@@ -1,0 +1,44 @@
+{% extends 'base_public.html' %}
+
+{% block title %}Create Account{% endblock %}
+
+{% block content %}
+<div class="register-container">
+    <div class="register-box">
+        <h1><i class="fas fa-user-plus"></i> Create Account</h1>
+        <p class="subtitle">Register to access the website</p>
+        
+        <form method="post" class="register-form">
+            {% csrf_token %}
+            
+            {% for field in form %}
+            <div class="form-group">
+                {{ field.label_tag }}
+                {{ field }}
+                {% if field.help_text %}
+                <small class="help-text">{{ field.help_text }}</small>
+                {% endif %}
+                {% for error in field.errors %}
+                <div class="error">{{ error }}</div>
+                {% endfor %}
+            </div>
+            {% endfor %}
+            
+            <div class="terms">
+                <label class="checkbox">
+                    <input type="checkbox" required>
+                    <span>I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></span>
+                </label>
+            </div>
+            
+            <button type="submit" class="btn btn-success btn-block btn-lg">
+                <i class="fas fa-user-check"></i> Create Account
+            </button>
+        </form>
+        
+        <div class="login-link">
+            <p>Already have an account? <a href="{% url 'login' %}">Login here</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

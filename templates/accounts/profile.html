@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}My Profile{% endblock %}
+
+{% block content %}
+<div class="profile-container">
+    <div class="profile-header">
+        <h1><i class="fas fa-user-circle"></i> My Profile</h1>
+        <p>Welcome back, {{ user.username }}!</p>
+    </div>
+    
+    <div class="profile-info">
+        <div class="info-card">
+            <h3><i class="fas fa-info-circle"></i> Account Information</h3>
+            <ul>
+                <li><strong>Username:</strong> {{ user.username }}</li>
+                <li><strong>Email:</strong> {{ user.email|default:"Not set" }}</li>
+                <li><strong>Joined:</strong> {{ user.date_joined|date:"F d, Y" }}</li>
+                <li><strong>Last Login:</strong> {{ user.last_login|date:"F d, Y H:i" }}</li>
+                <li><strong>Staff Status:</strong> {{ user.is_staff|yesno:"Yes,No" }}</li>
+                <li><strong>Superuser:</strong> {{ user.is_superuser|yesno:"Yes,No" }}</li>
+            </ul>
+        </div>
+        
+        <div class="profile-actions">
+            <a href="{% url 'password_change' %}" class="btn btn-warning">
+                <i class="fas fa-key"></i> Change Password
+            </a>
+            <form action="{% url 'logout' %}" method="post" class="inline-form">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </form>
+            <a href="/" class="btn btn-primary">
+                <i class="fas fa-home"></i> Go to Home
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
